@@ -14,12 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentCategory = 'apps';
 
-    const repoName = 'playstore';
-    const baseUrl = `${window.location.origin}/${repoName}/`;
-
     appCards.forEach(card => {
         const apkRelativePath = card.getAttribute('data-apk');
-        const fullApkUrl = `${baseUrl}${apkRelativePath}`;
+        const fullApkUrl = new URL(apkRelativePath, window.location.href).href;
         const qrApiUrl = `https://quickchart.io/qr?text=${encodeURIComponent(fullApkUrl)}&size=150`;
 
         const qrImg = card.querySelector('.card-qr-img');
@@ -73,26 +70,43 @@ document.addEventListener('DOMContentLoaded', () => {
         card.addEventListener('click', () => {
             document.getElementById('modalTitle').textContent = card.getAttribute('data-title');
             document.getElementById('modalDev').textContent = card.getAttribute('data-dev');
-            document.getElementById('modalRating').innerHTML = `${card.getAttribute('data-rating')} <i class="fa-solid fa-star" style="color:#fbbc04;"></i>`;
-            document.getElementById('modalReviews').textContent = `${card.getAttribute('data-reviews')} reseñas`;
+            const rating = card.getAttribute('data-rating');
+            document.getElementById('modalRating').innerHTML = rating === '—'
+                ? 'Sin calificación'
+                : `${rating} <i class="fa-solid fa-star" style="color:#fbbc04;"></i>`;
+            const reviews = card.getAttribute('data-reviews');
+            document.getElementById('modalReviews').textContent = reviews === '0' ? 'Sin reseñas' : `${reviews} reseñas`;
             document.getElementById('modalSize').textContent = card.getAttribute('data-size');
             document.getElementById('modalDesc').textContent = card.getAttribute('data-desc');
 
             const apkPath = card.getAttribute('data-apk');
             const modalDownloadBtn = document.getElementById('modalDownloadBtn');
             modalDownloadBtn.href = apkPath;
-            modalDownloadBtn.setAttribute('download', apkPath);
+            modalDownloadBtn.setAttribute('download', apkPath.split('/').pop());
 
-            const fullApkUrl = `${baseUrl}${apkPath}`;
+            const fullApkUrl = new URL(apkPath, window.location.href).href;
             modalQrImg.src = `https://quickchart.io/qr?text=${encodeURIComponent(fullApkUrl)}&size=300`;
 
             const repoUrl = card.getAttribute('data-repo');
             const modalGithubBtn = document.getElementById('modalGithubBtn');
-            modalGithubBtn.href = repoUrl;
+            if (repoUrl) {
+                modalGithubBtn.href = repoUrl;
+                modalGithubBtn.style.display = '';
+            } else {
+                modalGithubBtn.style.display = 'none';
+            }
 
             const logoUrl = card.getAttribute('data-logo');
             const iconBox = document.getElementById('modalIcon');
-            iconBox.innerHTML = `<img src="${logoUrl}" class="modal-icon-img" alt="Logo">`;
+            iconBox.innerHTML = '';
+            const logoImg = document.createElement('img');
+            logoImg.src = logoUrl;
+            logoImg.className = 'modal-icon-img';
+            logoImg.alt = `${card.getAttribute('data-title')} icon`;
+            logoImg.addEventListener('error', () => {
+                logoImg.style.display = 'none';
+            }, { once: true });
+            iconBox.appendChild(logoImg);
 
             const screenshotsContainer = document.getElementById('modalScreenshots');
             screenshotsContainer.innerHTML = '';
@@ -119,6 +133,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     screenshotsContainer.appendChild(imgEl);
                 }
             });
+            document.getElementById('screenshotsTitle').style.display =
+                screenshots.some(Boolean) ? '' : 'none';
 
             modal.style.display = 'flex';
         });

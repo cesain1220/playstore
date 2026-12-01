@@ -111,12 +111,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const screenshotsContainer = document.getElementById('modalScreenshots');
             screenshotsContainer.innerHTML = '';
 
-            const screenshots = [
-                card.getAttribute('data-img1'),
-                card.getAttribute('data-img2'),
-                card.getAttribute('data-img3'),
-                card.getAttribute('data-img4')
-            ];
+            const screenshots = Array.from({ length: 7 }, (_, index) =>
+                card.getAttribute(`data-img${index + 1}`)
+            );
 
             screenshots.forEach(imgUrl => {
                 if (imgUrl) {

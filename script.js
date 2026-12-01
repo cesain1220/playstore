@@ -1,157 +1,209 @@
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('searchInput');
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const appCards = document.querySelectorAll('.app-card');
-    const emptyMsg = document.getElementById('emptyMsg');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const filterButtons = document.querySelectorAll('.filter-chip');
+    const cards = Array.from(document.querySelectorAll('.app-card'));
+    const emptyMessage = document.getElementById('emptyMsg');
     const categoryTitle = document.getElementById('categoryTitle');
-    const modal = document.getElementById('appModal');
-    const closeModal = document.getElementById('closeModal');
-
+    const qrModal = document.getElementById('qrModal');
+    const qrModalImage = document.getElementById('qrModalImg');
+    const qrAppName = document.getElementById('qrAppName');
     const lightbox = document.getElementById('imageLightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const closeLightbox = document.getElementById('closeLightbox');
-    const modalQrImg = document.getElementById('modalQrImg');
+    const lightboxImage = document.getElementById('lightboxImg');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const toast = document.getElementById('toast');
 
-    let currentCategory = 'apps';
+    let activeView = 'all';
+    let activeCategory = 'all';
+    let activeGallery = [];
+    let activeImageIndex = 0;
+    let toastTimer;
 
-    appCards.forEach(card => {
-        const apkRelativePath = card.getAttribute('data-apk');
-        const fullApkUrl = new URL(apkRelativePath, window.location.href).href;
-        const qrApiUrl = `https://quickchart.io/qr?text=${encodeURIComponent(fullApkUrl)}&size=150`;
+    function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2600);
+    }
 
-        const qrImg = card.querySelector('.card-qr-img');
-        if (qrImg) {
-            qrImg.src = qrApiUrl;
+    function getApkUrl(card) {
+        return new URL(card.getAttribute('data-apk'), window.location.href).href;
+    }
+
+    function createQrUrl(apkUrl, size) {
+        return `https://quickchart.io/qr?text=${encodeURIComponent(apkUrl)}&size=${size}`;
+    }
+
+    cards.forEach(card => {
+        const apkUrl = getApkUrl(card);
+        const qrImage = card.querySelector('.card-qr-img');
+        qrImage.src = createQrUrl(apkUrl, 150);
+
+        const track = card.querySelector('.screenshots-track');
+        for (let index = 1; index <= 7; index += 1) {
+            const imageUrl = card.getAttribute(`data-img${index}`);
+            if (!imageUrl) continue;
+
+            const image = document.createElement('img');
+            image.src = imageUrl;
+            image.alt = `${card.getAttribute('data-title')} - captura ${index}`;
+            image.className = 'screenshot-item';
+            image.addEventListener('click', () => {
+                activeGallery = Array.from(track.querySelectorAll('.screenshot-item'));
+                activeImageIndex = activeGallery.indexOf(image);
+                updateLightbox();
+                lightbox.classList.add('open');
+            });
+            track.appendChild(image);
         }
-    });
 
-    function filterApps() {
-        const searchTerm = searchInput.value.toLowerCase().trim();
-        let visibleCount = 0;
+        card.querySelector('.carousel-arrow.prev').addEventListener('click', () => {
+            track.scrollBy({ left: -track.clientWidth * 0.75, behavior: 'smooth' });
+        });
+        card.querySelector('.carousel-arrow.next').addEventListener('click', () => {
+            track.scrollBy({ left: track.clientWidth * 0.75, behavior: 'smooth' });
+        });
 
-        if (currentCategory === 'studio') {
-            document.body.classList.add('mode-studio');
-        } else {
-            document.body.classList.remove('mode-studio');
-        }
+        const moreButton = card.querySelector('.more-btn');
+        const description = card.querySelector('.description-text');
+        moreButton.addEventListener('click', () => {
+            const expanded = description.classList.toggle('expanded');
+            moreButton.textContent = expanded ? 'Ver menos' : 'Ver más';
+        });
 
-        appCards.forEach(card => {
-            const categories = card.getAttribute('data-category').split(' ');
-            const title = card.getAttribute('data-title').toLowerCase();
+        card.querySelector('.download-btn').addEventListener('click', event => {
+            const button = event.currentTarget;
+            const icon = button.querySelector('i');
+            const originalIcon = icon.className;
+            icon.className = 'fa-solid fa-spinner fa-spin';
+            button.classList.add('is-downloading');
+            showToast(`Iniciando descarga de ${card.getAttribute('data-title')}…`);
+            window.setTimeout(() => {
+                icon.className = originalIcon;
+                button.classList.remove('is-downloading');
+            }, 1400);
+        });
 
-            const matchesCategory = categories.includes(currentCategory);
-            const matchesSearch = title.includes(searchTerm);
-
-            if (matchesCategory && matchesSearch) {
-                card.style.display = 'flex';
-                visibleCount++;
-            } else {
-                card.style.display = 'none';
+        card.querySelector('.share-btn').addEventListener('click', async () => {
+            const shareUrl = new URL(window.location.href);
+            shareUrl.hash = card.id;
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(shareUrl.href);
+                } else {
+                    const input = document.createElement('textarea');
+                    input.value = shareUrl.href;
+                    input.style.position = 'fixed';
+                    input.style.opacity = '0';
+                    document.body.appendChild(input);
+                    input.select();
+                    const copied = document.execCommand('copy');
+                    input.remove();
+                    if (!copied) throw new Error('El navegador no permitió copiar el enlace.');
+                }
+                showToast('Enlace copiado al portapapeles');
+            } catch (error) {
+                console.error('No se pudo copiar el enlace de la aplicación.', error);
+                showToast('No se pudo copiar el enlace. Inténtalo de nuevo.');
             }
         });
 
-        emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+        card.querySelector('.qr-open-btn').addEventListener('click', () => {
+            qrModalImage.src = createQrUrl(apkUrl, 350);
+            qrModalImage.alt = `Código QR para descargar ${card.getAttribute('data-title')}`;
+            qrAppName.textContent = card.getAttribute('data-title');
+            qrModal.classList.add('open');
+            qrModal.setAttribute('aria-hidden', 'false');
+        });
+    });
+
+    function filterApps() {
+        const searchTerm = searchInput.value.trim().toLocaleLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const title = card.getAttribute('data-title').toLocaleLowerCase();
+            const category = card.getAttribute('data-category').toLocaleLowerCase();
+            const description = card.getAttribute('data-description').toLocaleLowerCase();
+            const matchesSearch = `${title} ${category} ${description}`.includes(searchTerm);
+            const matchesCategory = activeCategory === 'all' || category === activeCategory;
+            const matchesView = activeView !== 'featured' || card.getAttribute('data-featured') === 'true';
+            const isVisible = matchesSearch && matchesCategory && matchesView;
+
+            card.hidden = !isVisible;
+            if (isVisible) visibleCount += 1;
+        });
+
+        emptyMessage.style.display = visibleCount === 0 ? 'block' : 'none';
     }
 
-    tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            tabBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            tabButtons.forEach(item => item.classList.remove('active'));
+            button.classList.add('active');
+            activeView = button.getAttribute('data-view');
+            categoryTitle.textContent = activeView === 'featured' ? 'Aplicaciones destacadas' : 'Aplicaciones';
+            filterApps();
+        });
+    });
 
-            currentCategory = btn.getAttribute('data-category');
-            categoryTitle.textContent = btn.textContent;
+    filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            filterButtons.forEach(item => item.classList.remove('active'));
+            button.classList.add('active');
+            activeCategory = button.getAttribute('data-filter');
             filterApps();
         });
     });
 
     searchInput.addEventListener('input', filterApps);
 
-    appCards.forEach(card => {
-        card.addEventListener('click', () => {
-            document.getElementById('modalTitle').textContent = card.getAttribute('data-title');
-            document.getElementById('modalDev').textContent = card.getAttribute('data-dev');
-            const rating = card.getAttribute('data-rating');
-            document.getElementById('modalRating').innerHTML = rating === '—'
-                ? 'Sin calificación'
-                : `${rating} <i class="fa-solid fa-star" style="color:#fbbc04;"></i>`;
-            const reviews = card.getAttribute('data-reviews');
-            document.getElementById('modalReviews').textContent = reviews === '0' ? 'Sin reseñas' : `${reviews} reseñas`;
-            document.getElementById('modalSize').textContent = card.getAttribute('data-size');
-            document.getElementById('modalDesc').textContent = card.getAttribute('data-desc');
+    function updateLightbox() {
+        if (!activeGallery.length) return;
+        lightboxImage.src = activeGallery[activeImageIndex].src;
+        lightboxImage.alt = activeGallery[activeImageIndex].alt;
+        lightboxCounter.textContent = `${activeImageIndex + 1} / ${activeGallery.length}`;
+    }
 
-            const apkPath = card.getAttribute('data-apk');
-            const modalDownloadBtn = document.getElementById('modalDownloadBtn');
-            modalDownloadBtn.href = apkPath;
-            modalDownloadBtn.setAttribute('download', apkPath.split('/').pop());
+    function closeLightbox() {
+        lightbox.classList.remove('open');
+    }
 
-            const fullApkUrl = new URL(apkPath, window.location.href).href;
-            modalQrImg.src = `https://quickchart.io/qr?text=${encodeURIComponent(fullApkUrl)}&size=300`;
+    function moveLightbox(direction) {
+        if (!activeGallery.length) return;
+        activeImageIndex = (activeImageIndex + direction + activeGallery.length) % activeGallery.length;
+        updateLightbox();
+    }
 
-            const repoUrl = card.getAttribute('data-repo');
-            const modalGithubBtn = document.getElementById('modalGithubBtn');
-            if (repoUrl) {
-                modalGithubBtn.href = repoUrl;
-                modalGithubBtn.style.display = '';
-            } else {
-                modalGithubBtn.style.display = 'none';
-            }
-
-            const logoUrl = card.getAttribute('data-logo');
-            const iconBox = document.getElementById('modalIcon');
-            iconBox.innerHTML = '';
-            const logoImg = document.createElement('img');
-            logoImg.src = logoUrl;
-            logoImg.className = 'modal-icon-img';
-            logoImg.alt = `${card.getAttribute('data-title')} icon`;
-            logoImg.addEventListener('error', () => {
-                logoImg.style.display = 'none';
-            }, { once: true });
-            iconBox.appendChild(logoImg);
-
-            const screenshotsContainer = document.getElementById('modalScreenshots');
-            screenshotsContainer.innerHTML = '';
-
-            const screenshots = Array.from({ length: 7 }, (_, index) =>
-                card.getAttribute(`data-img${index + 1}`)
-            );
-
-            screenshots.forEach(imgUrl => {
-                if (imgUrl) {
-                    const imgEl = document.createElement('img');
-                    imgEl.src = imgUrl;
-                    imgEl.className = 'screenshot-item';
-
-                    imgEl.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        lightboxImg.src = imgUrl;
-                        lightbox.style.display = 'flex';
-                    });
-
-                    screenshotsContainer.appendChild(imgEl);
-                }
-            });
-            document.getElementById('screenshotsTitle').style.display =
-                screenshots.some(Boolean) ? '' : 'none';
-
-            modal.style.display = 'flex';
-        });
+    document.getElementById('lightboxPrev').addEventListener('click', () => moveLightbox(-1));
+    document.getElementById('lightboxNext').addEventListener('click', () => moveLightbox(1));
+    document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => {
+        if (event.target === lightbox) closeLightbox();
     });
 
-    modalQrImg.addEventListener('click', (e) => {
-        e.stopPropagation();
-        lightboxImg.src = modalQrImg.src;
-        lightbox.style.display = 'flex';
+    document.getElementById('closeQrModal').addEventListener('click', () => {
+        qrModal.classList.remove('open');
+        qrModal.setAttribute('aria-hidden', 'true');
     });
-
-    closeLightbox.addEventListener('click', () => lightbox.style.display = 'none');
-    lightbox.addEventListener('click', (e) => {
-        if (e.target !== lightboxImg) {
-            lightbox.style.display = 'none';
+    qrModal.addEventListener('click', event => {
+        if (event.target === qrModal) {
+            qrModal.classList.remove('open');
+            qrModal.setAttribute('aria-hidden', 'true');
         }
     });
 
-    closeModal.addEventListener('click', () => modal.style.display = 'none');
-    window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+    window.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            closeLightbox();
+            qrModal.classList.remove('open');
+            qrModal.setAttribute('aria-hidden', 'true');
+        } else if (lightbox.classList.contains('open') && event.key === 'ArrowLeft') {
+            moveLightbox(-1);
+        } else if (lightbox.classList.contains('open') && event.key === 'ArrowRight') {
+            moveLightbox(1);
+        }
+    });
 
     filterApps();
 });

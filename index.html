@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Google Play Store - Mis Apps</title>
-  <!-- FontAwesome -->
+  <title>DevPlay Store - Aplicaciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- Hoja de Estilos -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,12 +22,12 @@
         <path fill="#ff3d00" d="M12 550.5l261-261 101 101-286 165c-20 12-46 7-60-11-8-11-12-25-16-39z"/>
         <path fill="#ffc107" d="M12 28.5l374 216 88-61c15-9 25-26 25-45s-10-36-25-45L188 7.5C138-21.5 61 8.5 24 58.5c-7 9-10 19-12 30z"/>
       </svg>
-      <span class="brand-title">Google Play</span>
+      <span class="brand-title">DevPlay Store</span>
     </a>
 
     <div class="search-container">
       <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="text" id="searchInput" placeholder="Buscar aplicaciones o proyectos...">
+      <input type="search" id="searchInput" placeholder="Buscar aplicaciones..." aria-label="Buscar aplicaciones">
     </div>
 
     <div class="user-avatar">A</div>
@@ -34,9 +35,8 @@
 
   <!-- Pestañas -->
   <nav class="sub-nav">
-    <button class="tab-btn" data-category="juegos">Juegos</button>
-    <button class="tab-btn active" data-category="apps">Aplicaciones</button>
-    <button class="tab-btn" data-category="studio">Android Studio</button>
+    <button class="tab-btn active" data-view="all">Aplicaciones</button>
+    <button class="tab-btn" data-view="featured">Destacadas</button>
   </nav>
 
   <!-- Contenido Principal -->
@@ -44,206 +44,206 @@
 
     <div class="banner-demo">
       <i class="fa-solid fa-circle-check"></i>
-      <span>Selecciona una aplicación para ver detalles, descargar su APK o escanear su código QR.</span>
+      <span>Descubre aplicaciones, explora sus funciones y descarga de forma directa.</span>
     </div>
 
-    <h2 class="section-header" id="categoryTitle">Aplicaciones Destacadas</h2>
+    <div class="filter-row" aria-label="Filtrar por categoría">
+      <button class="filter-chip active" type="button" data-filter="all">Todas</button>
+      <button class="filter-chip" type="button" data-filter="servicios">Servicios</button>
+      <button class="filter-chip" type="button" data-filter="utilidades">Utilidades</button>
+    </div>
 
+    <h1 class="section-header" id="categoryTitle">Aplicaciones</h1>
     <div class="apps-grid" id="appsGrid">
+      <article class="app-card" id="servify"
+        data-title="Servify" data-dev="Servify Team" data-category="servicios"
+        data-featured="true" data-size="71 MB" data-rating="4.9" data-reviews="128"
+        data-downloads="+10 mil" data-apk="./Servify.apk" data-logo="./imagenes/logo_servi.jpg"
+        data-description="Conecta al instante con técnicos verificados para reparaciones, mantenimiento y servicios a domicilio. Solicita cotizaciones, chatea en tiempo real, rastrea técnicos en el mapa y paga de forma segura."
+        data-img1="./imagenes/s1.jpeg" data-img2="./imagenes/s2.jpeg"
+        data-img3="./imagenes/s3.jpeg" data-img4="./imagenes/s4.jpeg"
+        data-img5="./imagenes/s5.jpeg" data-img6="./imagenes/s6.jpeg"
+        data-img7="./imagenes/s7.jpeg">
+        <div class="app-top">
+          <img src="./imagenes/logo_servi.jpg" alt="Ícono de Servify" class="app-icon-img">
+          <div class="app-heading">
+            <h2 class="app-name">Servify</h2>
+            <p class="app-developer">Servify Team</p>
+            <p class="app-verification"><i class="fa-solid fa-circle-check"></i> Descarga directa verificada</p>
+          </div>
+        </div>
+        <div class="metrics-row">
+          <div class="metric"><strong>4.9 <i class="fa-solid fa-star"></i></strong><span>128 reseñas</span></div>
+          <div class="metric"><strong>71 MB</strong><span>Tamaño</span></div>
+          <div class="metric"><strong class="age-badge">E</strong><span>Para todos</span></div>
+          <div class="metric"><strong>+10 mil</strong><span>Descargas</span></div>
+        </div>
+        <div class="action-row">
+          <a href="./Servify.apk" download="Servify.apk" class="download-btn"><i class="fa-solid fa-download"></i> Instalar</a>
+          <button type="button" class="share-btn"><i class="fa-solid fa-share-nodes"></i><span>Compartir</span></button>
+          <div class="card-qr-box">
+            <img class="card-qr-img" src="" alt="Código QR para descargar Servify">
+            <button type="button" class="qr-open-btn">Ampliar QR</button>
+          </div>
+        </div>
+        <section class="screenshots-section">
+          <div class="section-title-row"><h3>Capturas de pantalla</h3><div class="carousel-controls"><button type="button" class="carousel-arrow prev" aria-label="Capturas anteriores">‹</button><button type="button" class="carousel-arrow next" aria-label="Capturas siguientes">›</button></div></div>
+          <div class="screenshots-track"></div>
+        </section>
+        <section class="app-info-section">
+          <h3>Acerca de esta app</h3>
+          <p class="description-text">Conecta al instante con técnicos verificados para reparaciones, mantenimiento y servicios a domicilio. Solicita cotizaciones, chatea en tiempo real, rastrea técnicos en el mapa y paga de forma segura.</p>
+          <button type="button" class="more-btn">Ver más</button>
+          <div class="category-tags"><span>Servicios del hogar</span><span>Geolocalización</span><span>Pagos seguros</span></div>
+        </section>
+        <details class="app-info-section whats-new"><summary>Novedades</summary><p>Explora servicios cerca de ti, conversa con profesionales y da seguimiento a tus solicitudes desde un solo lugar.</p></details>
+        <section class="data-safety">
+          <h3>Seguridad de los datos</h3>
+          <p><i class="fa-solid fa-share-nodes"></i> No se comparten datos con terceros</p>
+          <p><i class="fa-solid fa-lock"></i> Los datos se cifran en tránsito (HTTPS / TLS)</p>
+          <p><i class="fa-solid fa-trash-can"></i> Puedes solicitar la eliminación de tu cuenta y datos</p>
+        </section>
+        <section class="reviews-section">
+          <div class="section-title-row"><h3>Calificaciones y reseñas</h3><span class="simulated-label">Datos de muestra</span></div>
+          <div class="reviews-summary"><strong>4.9</strong><div><div class="stars">★★★★★</div><span>128 reseñas simuladas</span></div></div>
+          <div class="rating-bars" aria-label="Distribución de calificaciones"><div><span>5</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:92%"></i></span></div><div><span>4</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:68%"></i></span></div><div><span>3</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:30%"></i></span></div><div><span>2</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:12%"></i></span></div><div><span>1</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:5%"></i></span></div></div>
+        </section>
+      </article>
 
-      <!-- APP 1: DRIVE SELECT -->
-      <div class="app-card" 
-           data-category="apps studio"
-           data-title="Drive Select"
-           data-dev="Proyecto Android Studio"
-           data-rating="4.9"
-           data-reviews="142"
-           data-size="15 MB"
-           data-desc="Drive Select es una plataforma móvil diseñada para simplificar el alquiler de vehículos. Permite a los usuarios explorar catálogo de autos disponibles, filtrar por categoría, gestionar reservas y seleccionar conductores de forma rápida, segura e intuitiva."
-           data-apk="Drive_select.apk"
-           data-repo="https://github.com/Eledwinin/DriveSelect.git"
-           data-logo="./imagenes/logo_drive.png"
-           data-img1="./imagenes/carro.jpeg"
-           data-img2="./imagenes/carro2.jpeg"
-           data-img3="./imagenes/carro3.jpeg"
-           data-img4="./imagenes/carro4.jpeg">
-        <img src="./imagenes/logo_drive.png" alt="Drive Select" class="app-icon-img">
-        <div class="app-details">
-          <div>
-            <h3 class="app-name">Drive Select</h3>
-            <p class="app-developer"><i class="fa-brands fa-android"></i> Proyecto Android Studio</p>
-            <div class="app-stats">
-              <span class="rating">4.9 <i class="fa-solid fa-star"></i></span>
-              <span>•</span>
-              <span>15 MB</span>
-            </div>
-          </div>
-          <div class="card-actions">
-              <a href="Drive_select.apk" download="Drive_select.apk" class="download-btn btn-apk" onclick="event.stopPropagation()">
-                  <i class="fa-solid fa-download"></i> Instalar APK
-              </a>
-            <a href="https://github.com/Eledwinin/DriveSelect.git" target="_blank" class="github-btn btn-repo" onclick="event.stopPropagation()">
-              <i class="fa-brands fa-github"></i> Código
-            </a>
+      <article class="app-card" id="drive-select"
+        data-title="Drive Select" data-dev="Proyecto Android Studio" data-category="utilidades"
+        data-featured="true" data-size="15 MB" data-rating="4.9" data-reviews="142"
+        data-downloads="+10 mil" data-apk="./Drive_select.apk" data-logo="./imagenes/logo_drive.png"
+        data-description="Plataforma móvil para simplificar el alquiler de vehículos. Explora el catálogo, filtra autos por categoría, gestiona reservas y selecciona conductores de forma rápida e intuitiva."
+        data-img1="./imagenes/carro.jpeg" data-img2="./imagenes/carro2.jpeg"
+        data-img3="./imagenes/carro3.jpeg" data-img4="./imagenes/carro4.jpeg">
+        <div class="app-top">
+          <img src="./imagenes/logo_drive.png" alt="Ícono de Drive Select" class="app-icon-img">
+          <div class="app-heading">
+            <h2 class="app-name">Drive Select</h2>
+            <p class="app-developer">Proyecto Android Studio</p>
+            <p class="app-verification"><i class="fa-solid fa-circle-check"></i> Descarga directa verificada</p>
           </div>
         </div>
-        <div class="card-qr-box btn-apk">
-          <img class="card-qr-img" src="" alt="QR APK">
-          <span class="qr-label">Escanear APK</span>
+        <div class="metrics-row">
+          <div class="metric"><strong>4.9 <i class="fa-solid fa-star"></i></strong><span>142 reseñas</span></div>
+          <div class="metric"><strong>15 MB</strong><span>Tamaño</span></div>
+          <div class="metric"><strong class="age-badge">E</strong><span>Para todos</span></div>
+          <div class="metric"><strong>+10 mil</strong><span>Descargas</span></div>
         </div>
-      </div>
+        <div class="action-row">
+          <a href="./Drive_select.apk" download="Drive_select.apk" class="download-btn"><i class="fa-solid fa-download"></i> Instalar</a>
+          <a href="https://github.com/Eledwinin/DriveSelect.git" target="_blank" rel="noopener noreferrer" class="repo-btn"><i class="fa-brands fa-github"></i> Código</a>
+          <button type="button" class="share-btn"><i class="fa-solid fa-share-nodes"></i><span>Compartir</span></button>
+          <div class="card-qr-box">
+            <img class="card-qr-img" src="" alt="Código QR para descargar Drive Select">
+            <button type="button" class="qr-open-btn">Ampliar QR</button>
+          </div>
+        </div>
+        <section class="screenshots-section">
+          <div class="section-title-row"><h3>Capturas de pantalla</h3><div class="carousel-controls"><button type="button" class="carousel-arrow prev" aria-label="Capturas anteriores">‹</button><button type="button" class="carousel-arrow next" aria-label="Capturas siguientes">›</button></div></div>
+          <div class="screenshots-track"></div>
+        </section>
+        <section class="app-info-section">
+          <h3>Acerca de esta app</h3>
+          <p class="description-text">Plataforma móvil para simplificar el alquiler de vehículos. Explora el catálogo, filtra autos por categoría, gestiona reservas y selecciona conductores de forma rápida e intuitiva.</p>
+          <button type="button" class="more-btn">Ver más</button>
+          <div class="category-tags"><span>Viajes</span><span>Vehículos</span><span>Reservas</span></div>
+        </section>
+        <details class="app-info-section whats-new"><summary>Novedades</summary><p>Encuentra vehículos disponibles y organiza tus reservas desde una experiencia móvil sencilla.</p></details>
+        <section class="data-safety">
+          <h3>Seguridad de los datos</h3>
+          <p><i class="fa-solid fa-share-nodes"></i> No se comparten datos con terceros</p>
+          <p><i class="fa-solid fa-lock"></i> Los datos se cifran en tránsito (HTTPS / TLS)</p>
+          <p><i class="fa-solid fa-trash-can"></i> Puedes solicitar la eliminación de tu cuenta y datos</p>
+        </section>
+        <section class="reviews-section">
+          <div class="section-title-row"><h3>Calificaciones y reseñas</h3><span class="simulated-label">Datos de muestra</span></div>
+          <div class="reviews-summary"><strong>4.9</strong><div><div class="stars">★★★★★</div><span>142 reseñas simuladas</span></div></div>
+          <div class="rating-bars" aria-label="Distribución de calificaciones"><div><span>5</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:92%"></i></span></div><div><span>4</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:68%"></i></span></div><div><span>3</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:30%"></i></span></div><div><span>2</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:12%"></i></span></div><div><span>1</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:5%"></i></span></div></div>
+        </section>
+      </article>
 
-      <!-- APP 2: HUELLA DIGITAL -->
-      <div class="app-card" 
-           data-category="apps studio"
-           data-title="Huella Digital"
-           data-dev="Proyecto Android Studio (Kotlin + Compose)"
-           data-rating="4.8"
-           data-reviews="98"
-           data-size="18 MB"
-           data-desc="Huella Digital es una aplicación móvil nativa para Android desarrollada en Kotlin y Jetpack Compose, orientada a la gestión eficiente de recepciones en clínicas veterinarias. Permite administrar expedientes médicos de pacientes, controlar datos de propietarios y gestionar el agendamiento e historial de citas en tiempo real con Firebase Firestore."
-           data-apk="Huella_digital.apk"
-           data-repo="https://github.com/Eledwinin/HuellaDigital.git"
-           data-logo="./imagenes/logo_chucho.png"
-           data-img1="./imagenes/chucho.jpeg"
-           data-img2="./imagenes/chucho2.jpeg"
-           data-img3="./imagenes/chcuho3.jpeg">
-        <img src="./imagenes/logo_chucho.png" alt="Huella Digital" class="app-icon-img">
-        <div class="app-details">
-          <div>
-            <h3 class="app-name">Huella Digital</h3>
-            <p class="app-developer"><i class="fa-brands fa-android"></i> Recepción Veterinaria</p>
-            <div class="app-stats">
-              <span class="rating">4.8 <i class="fa-solid fa-star"></i></span>
-              <span>•</span>
-              <span>18 MB</span>
-            </div>
-          </div>
-          <div class="card-actions">
-              <a href="Huella_digital.apk" download="Huella_digital.apk" class="download-btn btn-apk" onclick="event.stopPropagation()">
-                  <i class="fa-solid fa-download"></i> Instalar APK
-              </a>
-            <a href="https://github.com/Eledwinin/HuellaDigital.git" target="_blank" class="github-btn btn-repo" onclick="event.stopPropagation()">
-              <i class="fa-brands fa-github"></i> Código
-            </a>
+      <article class="app-card" id="huella-digital"
+        data-title="Huella Digital" data-dev="Proyecto Android Studio" data-category="utilidades"
+        data-featured="false" data-size="18 MB" data-rating="4.8" data-reviews="98"
+        data-downloads="+5 mil" data-apk="./Huella_digital.apk" data-logo="./imagenes/logo_chucho.png"
+        data-description="Aplicación nativa para la gestión de recepciones en clínicas veterinarias. Administra expedientes médicos, datos de propietarios y citas en tiempo real."
+        data-img1="./imagenes/chucho.jpeg" data-img2="./imagenes/chucho2.jpeg"
+        data-img3="./imagenes/chcuho3.jpeg">
+        <div class="app-top">
+          <img src="./imagenes/logo_chucho.png" alt="Ícono de Huella Digital" class="app-icon-img">
+          <div class="app-heading">
+            <h2 class="app-name">Huella Digital</h2>
+            <p class="app-developer">Proyecto Android Studio (Kotlin + Compose)</p>
+            <p class="app-verification"><i class="fa-solid fa-circle-check"></i> Descarga directa verificada</p>
           </div>
         </div>
-        <div class="card-qr-box btn-apk">
-          <img class="card-qr-img" src="" alt="QR APK">
-          <span class="qr-label">Escanear APK</span>
+        <div class="metrics-row">
+          <div class="metric"><strong>4.8 <i class="fa-solid fa-star"></i></strong><span>98 reseñas</span></div>
+          <div class="metric"><strong>18 MB</strong><span>Tamaño</span></div>
+          <div class="metric"><strong class="age-badge">E</strong><span>Para todos</span></div>
+          <div class="metric"><strong>+5 mil</strong><span>Descargas</span></div>
         </div>
-      </div>
-
-      <!-- APP 3: SERVIFY -->
-      <div class="app-card"
-           data-category="apps"
-           data-title="Servify"
-           data-dev="Servify Team"
-           data-rating="—"
-           data-reviews="0"
-           data-size="95 MB"
-           data-desc="Conecta al instante con técnicos verificados para reparaciones, mantenimiento y servicios a domicilio. Solicita cotizaciones, chatea en tiempo real, rastrea técnicos en el mapa y paga de forma segura."
-           data-apk="Servify.apk"
-           data-logo="./imagenes/logo_servi.jpg"
-           data-img1="./imagenes/s1.jpeg"
-           data-img2="./imagenes/s2.jpeg"
-           data-img3="./imagenes/s3.jpeg"
-           data-img4="./imagenes/s4.jpeg"
-           data-img5="./imagenes/s5.jpeg"
-           data-img6="./imagenes/s6.jpeg"
-           data-img7="./imagenes/s7.jpeg">
-        <img src="./imagenes/logo_servi.jpg" alt="Servify" class="app-icon-img" onerror="this.onerror=null;this.style.display='none'">
-        <div class="app-details">
-          <div>
-            <h3 class="app-name">Servify</h3>
-            <p class="app-developer"><i class="fa-brands fa-android"></i> Servify Team</p>
-            <p class="app-developer"><i class="fa-solid fa-house"></i> Servicios del Hogar / Marketplace</p>
-            <div class="app-stats">
-              <span class="rating">—</span>
-              <span>•</span>
-              <span>95 MB</span>
-            </div>
-          </div>
-          <div class="card-actions">
-            <a href="./Servify.apk" download="Servify.apk" class="download-btn btn-apk" onclick="event.stopPropagation()">
-              <i class="fa-solid fa-download"></i> Instalar APK
-            </a>
+        <div class="action-row">
+          <a href="./Huella_digital.apk" download="Huella_digital.apk" class="download-btn"><i class="fa-solid fa-download"></i> Instalar</a>
+          <a href="https://github.com/Eledwinin/HuellaDigital.git" target="_blank" rel="noopener noreferrer" class="repo-btn"><i class="fa-brands fa-github"></i> Código</a>
+          <button type="button" class="share-btn"><i class="fa-solid fa-share-nodes"></i><span>Compartir</span></button>
+          <div class="card-qr-box">
+            <img class="card-qr-img" src="" alt="Código QR para descargar Huella Digital">
+            <button type="button" class="qr-open-btn">Ampliar QR</button>
           </div>
         </div>
-        <div class="card-qr-box btn-apk">
-          <img class="card-qr-img" src="" alt="QR APK">
-          <span class="qr-label">Escanear APK</span>
-        </div>
-      </div>
-
+        <section class="screenshots-section">
+          <div class="section-title-row"><h3>Capturas de pantalla</h3><div class="carousel-controls"><button type="button" class="carousel-arrow prev" aria-label="Capturas anteriores">‹</button><button type="button" class="carousel-arrow next" aria-label="Capturas siguientes">›</button></div></div>
+          <div class="screenshots-track"></div>
+        </section>
+        <section class="app-info-section">
+          <h3>Acerca de esta app</h3>
+          <p class="description-text">Aplicación nativa para la gestión de recepciones en clínicas veterinarias. Administra expedientes médicos, datos de propietarios y citas en tiempo real.</p>
+          <button type="button" class="more-btn">Ver más</button>
+          <div class="category-tags"><span>Veterinaria</span><span>Productividad</span><span>Gestión de citas</span></div>
+        </section>
+        <details class="app-info-section whats-new"><summary>Novedades</summary><p>Gestiona pacientes, propietarios y citas de tu clínica desde una sola aplicación.</p></details>
+        <section class="data-safety">
+          <h3>Seguridad de los datos</h3>
+          <p><i class="fa-solid fa-share-nodes"></i> No se comparten datos con terceros</p>
+          <p><i class="fa-solid fa-lock"></i> Los datos se cifran en tránsito (HTTPS / TLS)</p>
+          <p><i class="fa-solid fa-trash-can"></i> Puedes solicitar la eliminación de tu cuenta y datos</p>
+        </section>
+        <section class="reviews-section">
+          <div class="section-title-row"><h3>Calificaciones y reseñas</h3><span class="simulated-label">Datos de muestra</span></div>
+          <div class="reviews-summary"><strong>4.8</strong><div><div class="stars">★★★★★</div><span>98 reseñas simuladas</span></div></div>
+          <div class="rating-bars" aria-label="Distribución de calificaciones"><div><span>5</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:88%"></i></span></div><div><span>4</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:65%"></i></span></div><div><span>3</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:28%"></i></span></div><div><span>2</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:10%"></i></span></div><div><span>1</span><i class="fa-solid fa-star"></i><span class="bar"><i style="width:4%"></i></span></div></div>
+        </section>
+      </article>
     </div>
 
     <div class="empty-msg" id="emptyMsg">
-      <i class="fa-solid fa-folder-open" style="font-size: 30px; margin-bottom: 10px;"></i>
-      <p>No se encontraron aplicaciones en esta sección.</p>
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <p>No se encontraron aplicaciones con esos filtros.</p>
     </div>
   </main>
 
-  <!-- Modal Detalle App -->
-  <div class="modal-overlay" id="appModal">
-    <div class="modal-card">
-      <button class="close-modal" id="closeModal">&times;</button>
-      
-      <div class="modal-header">
-        <div id="modalIcon"></div>
-        <div class="modal-title-box">
-          <h3 id="modalTitle">--</h3>
-          <p class="modal-developer" id="modalDev">--</p>
-          <span style="font-size: 12px; color: var(--text-muted);">Contiene anuncios • Compras en la app</span>
-        </div>
-      </div>
-
-      <div class="modal-stats-bar">
-        <div class="stat-item">
-          <strong id="modalRating">-- <i class="fa-solid fa-star" style="color:#fbbc04;"></i></strong>
-          <span id="modalReviews">-- reseñas</span>
-        </div>
-        <div class="stat-item">
-          <strong id="modalSize">--</strong>
-          <span>Tamaño</span>
-        </div>
-        <div class="stat-item">
-          <strong>3+</strong>
-          <span>Clasificación</span>
-        </div>
-      </div>
-
-      <!-- Botones de Acción y QR del Modal -->
-      <div class="modal-actions-container">
-        <div class="modal-actions-left">
-          <a href="#" id="modalDownloadBtn" download class="download-btn flex-1 btn-apk">
-            <i class="fa-solid fa-download"></i> Descargar APK
-          </a>
-          <a href="#" id="modalGithubBtn" target="_blank" class="github-btn flex-1 btn-repo">
-            <i class="fa-brands fa-github"></i> Repositorio GitHub
-          </a>
-        </div>
-        
-        <div class="modal-qr-container btn-apk">
-          <img id="modalQrImg" src="" alt="QR para descargar APK">
-          <span class="qr-label">Escanea para descargar</span>
-        </div>
-      </div>
-
-      <!-- Capturas de pantalla -->
-      <h4 id="screenshotsTitle" style="margin-bottom: 10px; font-size: 16px;">Capturas de pantalla</h4>
-      <div class="modal-screenshots" id="modalScreenshots"></div>
-
-      <h4 style="margin-bottom: 8px; margin-top: 15px; font-size: 16px;">Acerca de esta app</h4>
-      <p class="modal-description" id="modalDesc">--</p>
+  <div class="qr-modal" id="qrModal" aria-hidden="true">
+    <div class="qr-modal-card" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+      <button class="modal-close" id="closeQrModal" aria-label="Cerrar">&times;</button>
+      <h2 id="qrModalTitle">Descargar con código QR</h2>
+      <p>Abre la cámara de tu teléfono, escanea el código y descarga el APK.</p>
+      <img id="qrModalImg" src="" alt="Código QR ampliado para descargar">
+      <p id="qrAppName" class="qr-app-name"></p>
     </div>
   </div>
-
-  <!-- Vista Acercada / Lightbox -->
   <div class="lightbox-overlay" id="imageLightbox">
-    <button class="close-lightbox" id="closeLightbox">&times;</button>
-    <img src="" id="lightboxImg" alt="Captura Ampliada">
+    <button class="close-lightbox" id="closeLightbox" aria-label="Cerrar">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Imagen anterior">‹</button>
+    <figure class="lightbox-figure">
+      <img src="" id="lightboxImg" alt="Captura ampliada">
+      <figcaption id="lightboxCounter"></figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Imagen siguiente">›</button>
   </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
